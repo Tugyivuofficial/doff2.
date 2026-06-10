@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="mn">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>RedZone Arena — Standoff Tournament</title>
+  <meta name="description" content="Standoff tournament match result submit, opponent confirm, dispute, Discord verification system." />
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+  <div class="bg-glow"></div>
+  <nav class="nav">
+    <a class="brand" href="#home"><span class="logo">✚</span><span>REDZONE ARENA</span></a>
+    <div class="navlinks">
+      <a href="#matches">Matches</a><a href="#teams">Teams</a><a href="#submit">Submit</a><a href="#admin">Admin</a><a href="#rules">Rules</a>
+    </div>
+    <a class="btn small" id="discordTop" target="_blank" rel="noreferrer">Discord Verify</a>
+  </nav>
+
+  <main class="container" id="home">
+    <section class="hero">
+      <div>
+        <div class="badge">● Opponent confirm + dispute system</div>
+        <h1>Standoff match-аа <span>CS server</span> шиг удирд.</h1>
+        <p class="lead">Lobby code өгнө, багууд үр дүн submit хийнэ, эсрэг баг confirm дарна. Зөрвөл dispute болж admin шийднэ. Тоглоомын client/server оролдохгүй, аюулгүй tournament system.</p>
+        <div class="actions"><a class="btn" href="#submit">Result submit</a><a class="btn ghost" href="#matches">Matches харах</a></div>
+        <div class="stats"><div><b id="teamCount">0</b><p>teams</p></div><div><b id="matchCount">0</b><p>matches</p></div><div><b id="disputeCount">0</b><p>disputes</p></div></div>
+      </div>
+      <div class="terminal-card">
+        <div class="card-head"><span></span><span></span><span></span></div>
+        <h2>Live verification</h2>
+        <div id="liveFeed" class="feed"></div>
+      </div>
+    </section>
+
+    <section class="panel" id="teams">
+      <div class="section-head"><h2>Teams</h2><button class="btn small" onclick="openModal('teamModal')">+ Team нэмэх</button></div>
+      <div class="grid" id="teamsGrid"></div>
+    </section>
+
+    <section class="panel" id="matches">
+      <div class="section-head"><h2>Matches</h2><button class="btn small" onclick="openModal('matchModal')">+ Match үүсгэх</button></div>
+      <div class="table-wrap"><table><thead><tr><th>ID</th><th>Teams</th><th>Map</th><th>Room</th><th>Score</th><th>Status</th><th>Action</th></tr></thead><tbody id="matchesTable"></tbody></table></div>
+    </section>
+
+    <section class="two-col" id="submit">
+      <div class="panel">
+        <h2>Result submit</h2>
+        <p class="muted">Нэг баг result оруулна. Эсрэг баг confirm хийвэл автоматаар confirmed болно. Зөрвөл dispute.</p>
+        <form id="resultForm" class="form">
+          <label>Match ID<select id="resultMatch"></select></label>
+          <label>Submit хийж буй баг<select id="submitterTeam"></select></label>
+          <label>Ялсан баг<select id="winnerTeam"></select></label>
+          <label>Score<input id="scoreInput" placeholder="Ж: 10-7" required /></label>
+          <label>Screenshot нэр/линк<input id="ssInput" placeholder="drive link эсвэл screenshot нэр" /></label>
+          <button class="btn" type="submit">Submit result</button>
+        </form>
+      </div>
+      <div class="panel">
+        <h2>Leaderboard</h2>
+        <div class="table-wrap"><table><thead><tr><th>Team</th><th>W</th><th>L</th><th>PTS</th></tr></thead><tbody id="leaderboard"></tbody></table></div>
+      </div>
+    </section>
+
+    <section class="panel" id="admin">
+      <h2>Admin / Disputes</h2>
+      <p class="muted">Энд pending болон dispute match-ууд гарна. Admin SS шалгаад winner approve хийж болно.</p>
+      <div id="adminList" class="admin-list"></div>
+    </section>
+
+    <section class="panel" id="rules">
+      <h2>Rules</h2>
+      <div class="rules">
+        <div><b>1</b><p>Match эхлэхээс өмнө lobby code болон map тохирсон байна.</p></div>
+        <div><b>2</b><p>Ялсан баг score + screenshot submit хийнэ.</p></div>
+        <div><b>3</b><p>Эсрэг баг confirm дарвал win/loss автоматаар орно.</p></div>
+        <div><b>4</b><p>Маргаан гарвал Discord дээр SS/record явуулж admin шийднэ.</p></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal" id="teamModal"><div class="modal-card"><button class="x" onclick="closeModal('teamModal')">×</button><h2>Team нэмэх</h2><form id="teamForm" class="form"><label>Team name<input id="teamName" required /></label><label>Captain<input id="captainName" required /></label><label>Discord<input id="discordName" placeholder="@username" /></label><button class="btn">Save team</button></form></div></div>
+  <div class="modal" id="matchModal"><div class="modal-card"><button class="x" onclick="closeModal('matchModal')">×</button><h2>Match үүсгэх</h2><form id="matchForm" class="form"><label>Team A<select id="matchTeamA"></select></label><label>Team B<select id="matchTeamB"></select></label><label>Map<input id="mapInput" placeholder="Sandstone" required /></label><label>Room code<input id="roomInput" placeholder="123456" required /></label><button class="btn">Create match</button></form></div></div>
+
+  <div id="toast"></div>
+  <footer>REDZONE ARENA © Static tournament system. Deploy ready for Vercel.</footer>
+  <script src="assets/app.js"></script>
+</body>
+</html>
